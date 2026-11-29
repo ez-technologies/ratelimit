@@ -11,9 +11,7 @@ import (
 	"golang.org/x/time/rate"
 )
 
-// Limiter holds one token bucket per key. The table is never cleared because of its size: an entry is dropped only
-// when it has been idle long enough to be full again, which makes it indistinguishable from a new one. Filling the
-// table with fake keys therefore cannot reset a limit that is in use.
+// Limiter enforces a rate limit per key, giving each key its own in-memory token bucket.
 type Limiter struct {
 	mu        sync.Mutex
 	entries   map[string]*entry
