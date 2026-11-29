@@ -47,6 +47,13 @@ func TestIdleEntriesExpireOnly(t *testing.T) {
 	assert.False(t, l.Allow("slow", time.Hour, 1), "slow is still limited")
 }
 
+func TestFirstCallFixesTheRateForAKey(t *testing.T) {
+	l := New(time.Hour)
+	l.now = func() time.Time { return time.Unix(1000, 0) }
+	assert.True(t, l.Allow("k", time.Second, 1))
+	assert.False(t, l.Allow("k", time.Second, 100), "later values for the same key are ignored")
+}
+
 func TestAllowBehaviourUnchangedForNewLimiter(t *testing.T) {
 	l := New(time.Hour)
 	l.now = func() time.Time { return time.Unix(1000, 0) }

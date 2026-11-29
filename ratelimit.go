@@ -11,6 +11,8 @@ import (
 	"golang.org/x/time/rate"
 )
 
+// Limiter limits how often each key may act, so that one caller cannot use up a shared resource.
+//
 // Limiter holds one token bucket per key. The table is never cleared because of its size: an entry is dropped only
 // when it has been idle long enough to be full again, which makes it indistinguishable from a new one. Filling the
 // table with fake keys therefore cannot reset a limit that is in use.
