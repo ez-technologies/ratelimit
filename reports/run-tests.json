@@ -1,0 +1,25 @@
+{
+  "step": "run-tests",
+  "branch": "task/m2-types-4-run",
+  "command": "go test ./...",
+  "go_version": "go1.27.3 linux/amd64",
+  "checks": {
+    "gofmt": "pass",
+    "go_vet": "pass",
+    "go_test": "pass"
+  },
+  "packages": [
+    {"package": "github.com/ez-technologies/ratelimit", "result": "ok"},
+    {"package": "github.com/ez-technologies/ratelimit/examples/httpserver", "result": "no test files"}
+  ],
+  "tests": [
+    {"name": "TestBurstThenRefusedThenRefilled", "result": "PASS"},
+    {"name": "TestFillingTheTableDoesNotResetALimit", "result": "PASS"},
+    {"name": "TestIdleEntriesExpireOnly", "result": "PASS"},
+    {"name": "TestLimiterDocIsOneSentence", "result": "PASS"},
+    {"name": "TestAllowBehaviourUnchanged", "result": "PASS"}
+  ],
+  "failed": [],
+  "code_changes": "none; the Limiter doc comment and the two doc/behaviour tests already exist in commits f330fd5 and f29677a",
+  "overall": "pass"
+}
