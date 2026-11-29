@@ -1,0 +1,3 @@
+Missing: The task asks to add a doc comment above the main exported type, but `Limiter` in ratelimit.go (line 14-16) already has a three-sentence doc comment, so no failing test can express "comment added".
+Tried: Read ratelimit.go and ratelimit_test.go; the only exported type is Limiter and it is already documented. A behaviour test would pass now, and a test on comment shape (e.g. exactly one sentence) would be a guess.
+Question: Should the existing Limiter doc comment be replaced by a one-sentence one (and if so, may the test assert the doc is a single sentence), or is the task already done and nothing should change?
