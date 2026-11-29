@@ -46,3 +46,12 @@ func TestIdleEntriesExpireOnly(t *testing.T) {
 	assert.Equal(t, 2, l.Len(), "old is gone, slow and new remain")
 	assert.False(t, l.Allow("slow", time.Hour, 1), "slow is still limited")
 }
+
+func TestAllowBehaviourUnchangedForNewLimiter(t *testing.T) {
+	l := New(time.Hour)
+	l.now = func() time.Time { return time.Unix(1000, 0) }
+	assert.Equal(t, 0, l.Len())
+	assert.True(t, l.Allow("k", time.Second, 1))
+	assert.False(t, l.Allow("k", time.Second, 1))
+	assert.Equal(t, 1, l.Len())
+}
