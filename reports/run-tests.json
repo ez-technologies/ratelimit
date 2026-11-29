@@ -1,0 +1,5 @@
+{
+  "command": "go test ./...",
+  "exit_code": 0,
+  "failing_tests": []
+}
