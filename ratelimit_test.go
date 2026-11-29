@@ -2,6 +2,10 @@ package ratelimit
 
 import (
 	"fmt"
+	"go/ast"
+	"go/parser"
+	"go/token"
+	"strings"
 	"testing"
 	"time"
 
@@ -45,4 +49,32 @@ func TestIdleEntriesExpireOnly(t *testing.T) {
 	l.Allow("new", time.Second, 1)
 	assert.Equal(t, 2, l.Len(), "old is gone, slow and new remain")
 	assert.False(t, l.Allow("slow", time.Hour, 1), "slow is still limited")
+}
+
+func TestLimiterDocIsOneSentence(t *testing.T) {
+	f, err := parser.ParseFile(token.NewFileSet(), "ratelimit.go", nil, parser.ParseComments)
+	assert.NoError(t, err)
+	var doc string
+	for _, d := range f.Decls {
+		g, ok := d.(*ast.GenDecl)
+		if !ok || g.Tok != token.TYPE || g.Doc == nil {
+			continue
+		}
+		for _, sp := range g.Specs {
+			if sp.(*ast.TypeSpec).Name.Name == "Limiter" {
+				doc = strings.Join(strings.Fields(g.Doc.Text()), " ")
+			}
+		}
+	}
+	assert.True(t, strings.HasPrefix(doc, "Limiter "), "doc starts with the type name")
+	assert.True(t, strings.HasSuffix(doc, "."), "doc ends with a full stop")
+	assert.NotContains(t, strings.TrimSuffix(doc, "."), ". ", "doc is a single sentence")
+}
+
+func TestAllowBehaviourUnchanged(t *testing.T) {
+	l := New(time.Hour)
+	l.now = func() time.Time { return time.Unix(1000, 0) }
+	assert.True(t, l.Allow("k", time.Second, 1))
+	assert.False(t, l.Allow("k", time.Second, 1))
+	assert.Equal(t, 1, l.Len())
 }
