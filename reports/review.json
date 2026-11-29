@@ -1,0 +1,12 @@
+{
+  "verdict": "missing",
+  "checked": [
+    "Doc comment above the main exported type Limiter in ratelimit.go is now one sentence explaining its purpose (commit 60364ea)",
+    "reports/run-tests.json shows `go test ./...` with exit_code 0 and no failing tests"
+  ],
+  "missing": [
+    "No test was added: ratelimit_test.go is unchanged against main (git diff main --stat lists only RETURN.md, ratelimit.go, reports/run-tests.json). The task requires one small test in ratelimit_test.go checking behaviour is unchanged; the write-tests step (7377e12) only wrote RETURN.md asking for context, and that question was never answered on the branch.",
+    "The change is not minimal / loses information: Limiter already had a doc comment on main, and commit 60364ea deleted it, including the rationale that the table is never cleared and idle entries are dropped only once full again, so fake keys cannot reset a limit in use. The new one-sentence comment should be added without dropping that rationale (for example, one leading sentence followed by the existing explanation), or the manager should decide whether replacing it is wanted.",
+    "RETURN.md from the write-tests step is still in the repository root on the branch. It is a leftover from a request for context that was never resolved, and it should be removed or the request answered."
+  ]
+}
