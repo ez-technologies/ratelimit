@@ -1,0 +1,11 @@
+{
+  "verdict": "missing",
+  "checked": [
+    "Doc comment above the main exported type: ratelimit.go:14 adds the one-sentence comment 'Limiter limits how often each key may act, so that one caller cannot use up a shared resource.' above type Limiter (commit f4d8db7). No code lines changed in ratelimit.go.",
+    "Behaviour-unchanged test: ratelimit_test.go TestAllowBehaviourUnchangedForNewLimiter (commit 60a8600) checks Len, first Allow true, second Allow false, Len 1.",
+    "Tests pass: reports/run-tests.json shows command 'go test ./...', exit_code 0, failing_tests []."
+  ],
+  "missing": [
+    "The change is not minimal and adds more than the 'one small test' the task asked for: the code step (commit f4d8db7) also added a second test, TestFirstCallFixesTheRateForAKey, to ratelimit_test.go (lines 50-55). This test was not requested and was written by the code step, which may not write tests. Remove it from ratelimit_test.go so that only TestAllowBehaviourUnchangedForNewLimiter is added."
+  ]
+}
