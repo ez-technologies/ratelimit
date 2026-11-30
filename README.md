@@ -7,6 +7,8 @@ A small in-memory rate limiter for Go: one token bucket per key, any number of k
 "may this key act now?". Use it to limit logins per IP, API calls per user, or a whole server, without Redis or any
 other service. Built on [`golang.org/x/time/rate`](https://pkg.go.dev/golang.org/x/time/rate).
 
+This package is rate limiting helpers.
+
 ```go
 limits := ratelimit.New(10 * time.Minute)
 
