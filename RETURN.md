@@ -1,0 +1,3 @@
+Missing: a way for a test to reach the POST /login handler, since it is built inline in main() and clientIP(r) can only be empty when the request has no RemoteAddr.
+Tried: examples/httpserver/main.go (mux built inside main(), clientIP returns r.RemoteAddr when SplitHostPort fails) and ratelimit_test.go (testify assert style, package-internal tests).
+Question: May the code step extract the mux into a function such as newMux(limits *ratelimit.Limiter) http.Handler (called from main), so the test can call it with httptest.NewRequest and an empty RemoteAddr, and is that name and signature acceptable?
