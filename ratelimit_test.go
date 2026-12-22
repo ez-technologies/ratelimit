@@ -35,6 +35,17 @@ func TestFillingTheTableDoesNotResetALimit(t *testing.T) {
 	assert.False(t, l.Allow("global", time.Hour, 5), "the limit still holds")
 }
 
+func TestEmptyKeyIsDenied(t *testing.T) {
+	// An empty key usually means a missing user ID or header. It must be refused outright: not given its own
+	// bucket, not sharing one, and not rate-limited under a fallback key.
+	l := New(time.Hour)
+	for i := 0; i < 10; i++ {
+		assert.False(t, l.Allow("", time.Hour, 5), "empty key, call %d", i)
+	}
+	assert.Equal(t, 0, l.Len(), "an empty key holds no entry")
+	assert.True(t, l.Allow("user:42", time.Hour, 5), "a real key is not affected by empty-key calls")
+}
+
 func TestIdleEntriesExpireOnly(t *testing.T) {
 	l := New(time.Minute)
 	clock := time.Unix(1000, 0)
