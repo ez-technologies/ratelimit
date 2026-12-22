@@ -35,6 +35,22 @@ func TestFillingTheTableDoesNotResetALimit(t *testing.T) {
 	assert.False(t, l.Allow("global", time.Hour, 5), "the limit still holds")
 }
 
+func TestBlankKeyIsDeniedOutright(t *testing.T) {
+	l := New(time.Hour)
+	for i := 0; i < 3; i++ {
+		assert.False(t, l.Allow("", time.Second, 3), "blank key call %d must be denied", i)
+	}
+	assert.Equal(t, 0, l.Len(), "a blank key is never stored")
+}
+
+func TestBlankKeyHasNoSharedBucketOrFallback(t *testing.T) {
+	l := New(time.Hour)
+	assert.False(t, l.Allow("", time.Hour, 5), "blank key is denied")
+	assert.True(t, l.Allow("a", time.Hour, 5), "a real key is not affected by a blank one")
+	assert.False(t, l.Allow("", time.Hour, 5), "blank key stays denied after a real key was used")
+	assert.Equal(t, 1, l.Len(), "only the real key is held")
+}
+
 func TestIdleEntriesExpireOnly(t *testing.T) {
 	l := New(time.Minute)
 	clock := time.Unix(1000, 0)
