@@ -34,8 +34,12 @@ func New(idle time.Duration) *Limiter {
 }
 
 // Allow reports whether key may act now: a burst of burst, then one more every `every`. The first call for a key
-// fixes its rate; later calls with other values for the same key use the first ones.
+// fixes its rate; later calls with other values for the same key use the first ones. An empty key is always
+// refused: it gets no bucket of its own, shares none, and is not limited under a fallback key.
 func (l *Limiter) Allow(key string, every time.Duration, burst int) bool {
+	if key == "" {
+		return false
+	}
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	now := l.now()
