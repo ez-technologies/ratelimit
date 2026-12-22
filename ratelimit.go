@@ -5,6 +5,7 @@
 package ratelimit
 
 import (
+	"strings"
 	"sync"
 	"time"
 
@@ -35,7 +36,13 @@ func New(idle time.Duration) *Limiter {
 
 // Allow reports whether key may act now: a burst of burst, then one more every `every`. The first call for a key
 // fixes its rate; later calls with other values for the same key use the first ones.
+//
+// A key that is empty after trimming whitespace is always refused, and no bucket is created or incremented for it.
+// Non-blank keys are used exactly as given.
 func (l *Limiter) Allow(key string, every time.Duration, burst int) bool {
+	if strings.TrimSpace(key) == "" {
+		return false
+	}
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	now := l.now()
