@@ -1,0 +1,14 @@
+{
+  "outputStyle": "manager",
+  "autoMemoryEnabled": false,
+  "includeGitInstructions": false,
+  "disableBundledSkills": true,
+  "permissions": {
+    "deny": [
+      "Agent", "Task", "Bash", "Write", "Edit", "MultiEdit", "NotebookEdit", "WebFetch", "WebSearch", "TodoWrite",
+      "Skill", "ToolSearch", "Workflow", "CronCreate", "CronDelete", "CronList", "EnterWorktree", "ExitWorktree",
+      "ListAgents", "McpTaskCheck", "Monitor", "PushNotification", "RemoteTrigger", "ReportFindings", "SavePlugin",
+      "ScheduleWakeup", "SendMessage", "TaskStop", "DesignSync"
+    ]
+  }
+}
