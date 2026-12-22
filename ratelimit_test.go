@@ -35,6 +35,23 @@ func TestFillingTheTableDoesNotResetALimit(t *testing.T) {
 	assert.False(t, l.Allow("global", time.Hour, 5), "the limit still holds")
 }
 
+func TestBlankKeyIsRefusedBeforeAnyBucket(t *testing.T) {
+	l := New(time.Hour)
+	blank := map[string]string{
+		"empty":   "",
+		"spaces":  "   ",
+		"tab":     "\t",
+		"newline": "\n",
+		"mixed":   " \t\r\n ",
+	}
+	for name, key := range blank {
+		for i := 0; i < 3; i++ {
+			assert.False(t, l.Allow(key, time.Hour, 5), "%s key must be refused (call %d)", name, i)
+		}
+	}
+	assert.Equal(t, 0, l.Len(), "refused blank keys must not create a bucket")
+}
+
 func TestIdleEntriesExpireOnly(t *testing.T) {
 	l := New(time.Minute)
 	clock := time.Unix(1000, 0)
