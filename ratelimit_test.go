@@ -35,6 +35,14 @@ func TestFillingTheTableDoesNotResetALimit(t *testing.T) {
 	assert.False(t, l.Allow("global", time.Hour, 5), "the limit still holds")
 }
 
+func TestEmptyKeyIsDenied(t *testing.T) {
+	l := New(time.Hour)
+	for i := 0; i < 5; i++ {
+		assert.False(t, l.Allow("", time.Second, 3), "empty key, call %d", i)
+	}
+	assert.True(t, l.Allow("a", time.Second, 3), "a non-empty key is unaffected")
+}
+
 func TestIdleEntriesExpireOnly(t *testing.T) {
 	l := New(time.Minute)
 	clock := time.Unix(1000, 0)
